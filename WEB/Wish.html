@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise and Love From Loved Ones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Lobster", cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        @media (max-width: 600px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        .scratch-card {
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            aspect-ratio: 16/9;
+            animation: slideUp 0.6s ease-out;
+            animation-fill-mode: backwards;
+        }
+
+        .scratch-card:nth-child(1) { animation-delay: 0.1s; }
+        .scratch-card:nth-child(2) { animation-delay: 0.2s; }
+        .scratch-card:nth-child(3) { animation-delay: 0.3s; }
+        .scratch-card:nth-child(4) { animation-delay: 0.4s; }
+        .scratch-card:nth-child(5) { animation-delay: 0.5s; }
+        .scratch-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .video-container {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .scratch-canvas:active {
+            cursor: grabbing;
+        }
+
+        .placeholder-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #333;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleFloat 2s infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-20px) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💝 Cute little meomeries of our journey 💝</h1>
+        <p>Surprise in the scratch cards</p>
+    </div>
+
+    <div class="cards-container">
+        <div class="scratch-card" data-card="1">
+            <div class="placeholder-text">Scratch to reveal our moments! 🎁</div>
+            <div class="video-container">
+                <video id="video1" preload="metadata">
+                    <source src="video1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <canvas class="scratch-canvas"></canvas>
+        </div>
+
+        <div class="scratch-card" data-card="2">
+            <div class="placeholder-text">Scratch to reveal our moments! 🎁</div>
+            <div class="video-container">
+                <video id="video2" preload="metadata">
+                    <source src="vide001.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <canvas class="scratch-canvas"></canvas>
+        </div>
+
+        <div class="scratch-card" data-card="3">
+            <div class="placeholder-text">Scratch to reveal our moments! 🎁</div>
+            <div class="video-container">
+                <video id="video3" preload="metadata">
+                    <source src="video3.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <canvas class="scratch-canvas"></canvas>
+        </div>
+
+        <div class="scratch-card" data-card="4">
+            <div class="placeholder-text">Scratch to reveal our moments! 🎁</div>
+            <div class="video-container">
+                <video id="video4" preload="metadata">
+                    <source src="video4.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <canvas class="scratch-canvas"></canvas>
+        </div>
+
+        <div class="scratch-card" data-card="5">
+            <div class="placeholder-text">Scratch to reveal our moments! 🎁</div>
+            <div class="video-container">
+                <video id="video5" preload="metadata">
+                    <source src="video5.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <canvas class="scratch-canvas"></canvas>
+        </div>
+
+        <div class="scratch-card" data-card="6">
+            <div class="placeholder-text">Scratch to reveal our moments! 🎁</div>
+            <div class="video-container">
+                <video id="video6" preload="metadata">
+                    <source src="video6.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <canvas class="scratch-canvas"></canvas>
+        </div>
+    </div>
+<div style="text-align:center;"><a style="font-size:20px; background-color; white; padding: 25px 35px 25px 35px; font-family: "Lobster", cursive; color: black; href="birthday-game.html">Tap For Next Step</a></div>
+    <script>
+        class ScratchCard {
+            constructor(cardElement) {
+                this.card = cardElement;
+                this.canvas = cardElement.querySelector('.scratch-canvas');
+                this.video = cardElement.querySelector('video');
+                this.ctx = this.canvas.getContext('2d');
+                this.isScratching = false;
+                this.isRevealed = false;
+                
+                this.setupCanvas();
+                this.drawScratchLayer();
+                this.attachEvents();
+            }
+
+            setupCanvas() {
+                const rect = this.card.getBoundingClientRect();
+                this.canvas.width = rect.width;
+                this.canvas.height = rect.height;
+            }
+
+            drawScratchLayer() {
+                const gradient = this.ctx.createLinearGradient(0, 0, this.canvas.width, this.canvas.height);
+                gradient.addColorStop(0, '#C0C0C0');
+                gradient.addColorStop(0.5, '#E8E8E8');
+                gradient.addColorStop(1, '#A8A8A8');
+                
+                this.ctx.fillStyle = gradient;
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                this.ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                for (let i = 0; i < 100; i++) {
+                    const x = Math.random() * this.canvas.width;
+                    const y = Math.random() * this.canvas.height;
+                    const size = Math.random() * 3;
+                    this.ctx.fillRect(x, y, size, size);
+                }
+            }
+
+            scratch(x, y) {
+                this.ctx.globalCompositeOperation = 'destination-out';
+                this.ctx.beginPath();
+                this.ctx.arc(x, y, 30, 0, Math.PI * 2);
+                this.ctx.fill();
+                
+                this.checkRevealPercentage();
+            }
+
+            checkRevealPercentage() {
+                if (this.isRevealed) return;
+
+                const imageData = this.ctx.getImageData(0, 0, this.canvas.width, this.canvas.height);
+                const pixels = imageData.data;
+                let transparentPixels = 0;
+
+                for (let i = 3; i < pixels.length; i += 4) {
+                    if (pixels[i] < 128) {
+                        transparentPixels++;
+                    }
+                }
+
+                const percentage = (transparentPixels / (pixels.length / 4)) * 100;
+
+                if (percentage > 40) {
+                    this.revealCard();
+                }
+            }
+
+            revealCard() {
+                this.isRevealed = true;
+                this.canvas.style.transition = 'opacity 0.5s';
+                this.canvas.style.opacity = '0';
+                
+                const placeholderText = this.card.querySelector('.placeholder-text');
+                if (placeholderText) {
+                    placeholderText.style.transition = 'opacity 0.3s';
+                    placeholderText.style.opacity = '0';
+                }
+                
+                setTimeout(() => {
+                    this.canvas.style.display = 'none';
+                    if (placeholderText) {
+                        placeholderText.style.display = 'none';
+                    }
+                    this.video.play().catch(e => console.log('Autoplay prevented:', e));
+                    this.createSparkles();
+                }, 500);
+            }
+
+            createSparkles() {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const sparkle = document.createElement('div');
+                        sparkle.className = 'sparkle';
+                        sparkle.style.left = Math.random() * 100 + '%';
+                        sparkle.style.top = Math.random() * 100 + '%';
+                        sparkle.style.animationDelay = Math.random() * 2 + 's';
+                        this.card.appendChild(sparkle);
+                        
+                        setTimeout(() => sparkle.remove(), 2000);
+                    }, i * 50);
+                }
+            }
+
+            getEventPosition(e) {
+                const rect = this.canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            attachEvents() {
+                const startScratch = (e) => {
+                    this.isScratching = true;
+                    const pos = this.getEventPosition(e);
+                    this.scratch(pos.x, pos.y);
+                };
+
+                const moveScratch = (e) => {
+                    if (!this.isScratching) return;
+                    e.preventDefault();
+                    const pos = this.getEventPosition(e);
+                    this.scratch(pos.x, pos.y);
+                };
+
+                const endScratch = () => {
+                    this.isScratching = false;
+                };
+
+                this.canvas.addEventListener('mousedown', startScratch);
+                this.canvas.addEventListener('mousemove', moveScratch);
+                this.canvas.addEventListener('mouseup', endScratch);
+                this.canvas.addEventListener('mouseleave', endScratch);
+
+                this.canvas.addEventListener('touchstart', startScratch);
+                this.canvas.addEventListener('touchmove', moveScratch);
+                this.canvas.addEventListener('touchend', endScratch);
+            }
+        }
+
+        document.querySelectorAll('.scratch-card').forEach(card => {
+            new ScratchCard(card);
+        });
+
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.scratch-card').forEach(card => {
+                const scratchCard = new ScratchCard(card);
+            });
+        });
+    </script>
+</body>
+</html>
